@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biological modelling & Simulation  — Vidyalankar Institute of Technology</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --iitb-blue: #4881EA;
+            --iitb-blue-dark: #2c5ab5;
+            --iitb-blue-light: #dce8fb;
+            --gold: #b8942a;
+            --ink: #1a1a1a;
+            --ink-muted: #555;
+            --ink-light: #888;
+            --border: #d8dde6;
+            --bg: #fafbfd;
+            --bg-white: #ffffff;
+            --mono: 'IBM Plex Mono', monospace;
+            --sans: 'IBM Plex Sans', sans-serif;
+            --serif: 'EB Garamond', Georgia, serif;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--sans);
+            font-size: 15px;
+            line-height: 1.65;
+            color: var(--ink);
+            background: var(--bg);
+        }
+
+        header {
+            background: var(--iitb-blue);
+            color: white;
+            padding: 0;
+            border-bottom: 3px solid var(--gold);
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 18px 40px 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        .iitb-wordmark {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .iitb-wordmark .dept {
+            font-size: 10px;
+            font-weight: 400;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            opacity: 0.85;
+        }
+
+        .iitb-wordmark .inst {
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+
+        .header-divider {
+            width: 1px;
+            height: 36px;
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .header-course {
+            flex: 1;
+        }
+
+        .header-course .course-code {
+            font-family: var(--mono);
+            font-size: 11px;
+            letter-spacing: 0.12em;
+            opacity: 0.8;
+            text-transform: uppercase;
+        }
+
+        .header-course .course-title {
+            font-family: var(--serif);
+            font-size: 22px;
+            font-weight: 600;
+            line-height: 1.1;
+        }
+
+        .header-body {
+            display: flex;
+            align-items: flex-start;
+            gap: 0;
+            padding: 0 40px;
+        }
+
+        .course-meta {
+            padding: 14px 0 16px;
+            flex: 1;
+            display: flex;
+            gap: 28px;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+        }
+
+        .meta-label {
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            opacity: 0.65;
+            font-family: var(--mono);
+        }
+
+        .meta-value {
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .meta-value a {
+            color: white;
+        }
+
+        .meta-value.highlight {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        nav {
+            background: var(--bg-white);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            padding: 0 36px;
+            margin: 0;
+            gap: 0;
+        }
+
+        nav li a {
+            display: block;
+            padding: 11px 18px;
+            font-size: 12.5px;
+            font-weight: 500;
+            color: var(--ink-muted);
+            text-decoration: none;
+            letter-spacing: 0.01em;
+            border-bottom: 2px solid transparent;
+            transition: color 0.15s, border-color 0.15s;
+        }
+
+        nav li a:hover {
+            color: var(--iitb-blue);
+            border-bottom-color: var(--iitb-blue);
+        }
+
+        nav li a.active {
+            color: var(--iitb-blue);
+            border-bottom-color: var(--iitb-blue);
+            font-weight: 600;
+        }
+
+        .page-wrap {
+            max-width: 1060px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 36px;
+            padding: 36px 0 60px;
+            align-items: start;
+        }
+
+        .announcement {
+            background: #fff8e1;
+            border-left: 3px solid var(--gold);
+            padding: 12px 18px;
+            margin: 24px 0 4px;
+            font-size: 13.5px;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .announcement strong {
+            color: var(--gold);
+        }
+
+        .section-title {
+            font-family: var(--serif);
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--ink);
+            margin: 32px 0 14px;
+            padding-bottom: 7px;
+            border-bottom: 1.5px solid var(--border);
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+        }
+
+        .section-title::before {
+            content: '';
+            display: inline-block;
+            width: 4px;
+            height: 18px;
+            background: var(--iitb-blue);
+            border-radius: 2px;
+            flex-shrink: 0;
+            position: relative;
+            top: 2px;
+        }
+
+        .lecture-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 4px;
+            font-size: 13.5px;
+        }
+
+        .lecture-table thead tr {
+            background: var(--iitb-blue);
+            color: white;
+        }
+
+        .lecture-table thead th {
+            padding: 9px 14px;
+            text-align: left;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            font-family: var(--mono);
+        }
+
+        .lecture-table tbody tr {
+            border-bottom: 1px solid var(--border);
+            transition: background 0.1s;
+        }
+
+        .lecture-table tbody tr:hover {
+            background: var(--iitb-blue-light);
+        }
+
+        .lecture-table td {
+            padding: 10px 14px;
+            vertical-align: top;
+        }
+
+        .lecture-table td:first-child {
+            font-family: var(--mono);
+            font-size: 12px;
+            color: var(--iitb-blue);
+            font-weight: 500;
+            white-space: nowrap;
+            width: 70px;
+        }
+
+        .lecture-table td:nth-child(2) {
+            font-weight: 500;
+            min-width: 160px;
+        }
+
+        .topic-list {
+            list-style: none;
+            margin: 3px 0 0;
+            padding: 0;
+        }
+
+        .topic-list li {
+            font-size: 12.5px;
+            color: var(--ink-muted);
+            padding: 1px 0;
+        }
+
+        .topic-list li::before {
+            content: '·';
+            margin-right: 5px;
+            color: var(--iitb-blue);
+            font-weight: 700;
+        }
+
+        .slide-link,
+        .notes-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 11.5px;
+            padding: 3px 9px;
+            border-radius: 3px;
+            text-decoration: none;
+            font-weight: 500;
+            margin-right: 4px;
+            font-family: var(--mono);
+            transition: background 0.15s;
+        }
+
+        .slide-link {
+            background: var(--iitb-blue-light);
+            color: var(--iitb-blue-dark);
+        }
+
+        .slide-link:hover {
+            background: var(--iitb-blue);
+            color: white;
+        }
+
+        .notes-link {
+            background: #f0f4f0;
+            color: #2a6e2a;
+        }
+
+        .notes-link:hover {
+            background: #2a6e2a;
+            color: white;
+        }
+
+        .eval-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 4px;
+            font-size: 13.5px;
+        }
+
+        .eval-table thead tr {
+            background: var(--iitb-blue);
+            color: white;
+        }
+
+        .eval-table thead th {
+            padding: 9px 14px;
+            text-align: left;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            font-family: var(--mono);
+        }
+
+        .eval-table tbody tr {
+            border-bottom: 1px solid var(--border);
+        }
+
+        .eval-table td {
+            padding: 10px 14px;
+            vertical-align: top;
+        }
+
+        .badge {
+            display: inline-block;
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-weight: 500;
+            font-family: var(--mono);
+        }
+
+        .badge-blue {
+            background: var(--iitb-blue-light);
+            color: var(--iitb-blue-dark);
+        }
+
+        .intro-text {
+            font-size: 14px;
+            color: var(--ink-muted);
+            line-height: 1.7;
+            margin: 8px 0 4px;
+        }
+
+        .integrity-box {
+            background: #f9f9fb;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 12px 16px;
+            font-size: 13px;
+            color: var(--ink-muted);
+        }
+
+        aside.sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .sidebar-card {
+            background: var(--bg-white);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .sidebar-card-header {
+            background: var(--iitb-blue);
+            color: white;
+            padding: 9px 16px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            font-family: var(--mono);
+        }
+
+        .sidebar-card-body {
+            padding: 14px 16px;
+        }
+
+        .person-row {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 13px;
+        }
+
+        .person-row:last-child {
+            border-bottom: none;
+        }
+
+        .person-role {
+            font-size: 9.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--ink-light);
+            font-family: var(--mono);
+        }
+
+        .person-name {
+            font-weight: 600;
+        }
+
+        .person-email {
+            color: var(--ink-muted);
+            font-size: 12px;
+        }
+
+        .person-email a {
+            color: var(--iitb-blue);
+        }
+
+        .logistics-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 13px;
+        }
+
+        .logistics-list li {
+            display: flex;
+            gap: 8px;
+        }
+
+        .lkey {
+            font-weight: 600;
+            min-width: 100px;
+            flex-shrink: 0;
+        }
+
+        .lval {
+            color: var(--ink-muted);
+        }
+
+        .ref-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            font-size: 13px;
+        }
+
+        .ref-list li {
+            line-height: 1.45;
+        }
+
+        .ref-tag {
+            display: inline-block;
+            font-family: var(--mono);
+            font-size: 9.5px;
+            background: var(--iitb-blue-light);
+            color: var(--iitb-blue-dark);
+            padding: 1px 6px;
+            border-radius: 3px;
+            margin-right: 6px;
+            font-weight: 600;
+        }
+
+        footer {
+            background: var(--ink);
+            color: rgba(255, 255, 255, 0.65);
+            text-align: center;
+            padding: 18px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+    <img src=""C:\Users\student.VIT-SYS-833\Downloads\logo.jpg"
+    <header>
+        <div class="header-top">
+            <div class="iitb-wordmark">
+                <span class="dept">Department of Biomedical Engineering</span>
+                <span class="inst">Vidyalankar Institute of Technology</span>
+            </div>
+            <div class="header-divider"></div>
+            <div class="header-course">
+                <div class="course-code">PCBM08 &mdash; VII/2026</div>
+                <div class="course-title">Biological Modelling and simulation</div>
+            </div>
+        </div>
+        <div class="header-body">
+            <div class="course-meta">
+                <div class="meta-item">
+                    <span class="meta-label">Instructor</span>
+                    <span class="meta-value">Prof Suvarna Udgire</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Duration</span>
+                    <span class="meta-value">15 Weeks &mdash; 6/7/2026 to 16/10/2026</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Credits</span>
+                    <span class="meta-value highlight">3 Credits</span>
+                </div>
+                <!--<div class="meta-item">
+                    <span class="meta-label">Quiz</span>
+                    <span class="meta-value"><a href="[QUIZ LINK]">[QUIZ LINK PLACEHOLDER]</a></span>
+                </div>-->
+                
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#overview" class="active">Overview</a></li>
+            <li><a href="#lectures">Lectures</a></li>
+            <li><a href="#evaluation">Evaluation</a></li>
+            <li><a href="#logistics">Logistics</a></li>
+        </ul>
+    </nav>
+
+    <div class="page-wrap">
+        <div class="two-col">
+
+            <main>
+
+                <!-- ANNOUNCEMENTS -->
+                <div id="overview">
+                    <div class="announcement">
+                        <strong>Announcement:</strong> <b><justify>Welcome to the Natural Language Processing (NLP) Course!</b> This course introduces the fundamental concepts and modern advancements in Natural Language Processing (NLP), enabling computers to understand, interpret, and generate human language. You will explore text preprocessing, language modelling, parsing, syntax and semantics, machine translation, sentiment analysis, information retrieval, question answering, and Transformer-based language models through both theoretical concepts and hands-on practical exercises. Each module builds upon the previous one, helping you develop the knowledge and skills required to design intelligent language-processing applications. We encourage you to actively participate in lectures, laboratory sessions, and assignments to make the most of this learning experience. Wishing you an engaging, insightful, and rewarding journey into the world of Natural Language Processing.</justify>
+                    </div>
+
+                    <div class="section-title">Overview</div>
+                    <p class="intro-text">
+                       
+
+This course provides a comprehensive introduction to Natural Language Processing (NLP), covering both the theoretical foundations and practical techniques required to enable computers to understand, analyze, and generate human language. Students will explore language processing concepts, grammar, morphology, text preprocessing, language modelling using N-grams, and syntactic parsing techniques, followed by semantic analysis, discourse processing, and word sense disambiguation. The course further introduces modern word representation methods, including Word2Vec, fastText, and GloVe, before progressing to neural language models such as CNNs, RNNs, LSTMs, GRUs, attention mechanisms, and sequence-to-sequence architectures. Finally, students will apply these concepts to develop real-world NLP applications, including machine translation, text summarization, sentiment analysis, information retrieval, and question answering systems, with an emphasis on practical implementation and regional language processing.
+
+                    </p>
+
+                    <div class="section-title">Goal of the Course</div>
+                    <p class="intro-text">
+                        The goal of this course is to provide students with a strong foundation in Natural Language Processing by enabling them to understand the linguistic and computational principles of language processing, apply parsing and semantic analysis techniques, implement word representation and neural language models, evaluate modern NLP methods, and design practical language-processing applications for real-world problems.
+                    </p>
+                    <div class="section-title" style="margin-top:28px;">Course Outcome</div>
+                    <ul style="font-size:14px; color:var(--ink-muted); padding-left:20px; line-height:2;">
+                        <li>Recall fundamental concepts of NLP such as stages of language processing, grammar, and basic text preprocessing techniques like tokenization and stemming.</li>
+                            <li>Explain morphological, syntactic, and semantic components of language using appropriate models and tools.</li>
+                            <li>Apply parsing algorithms and semantic techniques (like WSD and discourse resolution) to analyze linguistic structures.</li>
+                            <li>Analyze the structure and relationships in lexical resources (e.g., WordNet, BabelNet) and evaluate semantic similarity and ambiguity.</li>
+                            <li>Evaluate the performance of various neural language models and word embedding techniques on language tasks.</li>
+                            <li>Design and implement real-world NLP applications like machine translation or sentiment analysis using advanced deep learning models.</li>
+                    </ul>
+                    
+                    <div class="section-title">Evaluation</div>
+                    <p class="intro-text">
+                        Student learning will be assessed through a combination of quizzes, programming assignments,
+                        laboratory
+                        exercises, practical implementations, and a final project or examination. Assessment focuses on
+                        conceptual
+                        understanding, algorithm implementation, problem-solving skills, and the ability to apply NLP 
+                        techniques to real-world scenarios.
+                    </p>
+
+                    
+
+                    <div class="section-title" style="margin-top:28px;">Prerequisites</div>
+                    <ul style="font-size:14px; color:var(--ink-muted); padding-left:20px; line-height:2;">
+                        <li>Probabilistic Graphical modelling</li>
+                        <li>Soft Computing</li>
+                        <li>Compiler Design</li>
+                        <li>Theory of Computer Science</li>
+                        <li>Basic Python programming</li>
+                    </ul>
+                </div>
+
+                <!-- LECTURES: 6 weeks, all placeholders.
+       IMPORTANT: You must decide the sequencing of topics yourself.
+       A list of all topics to be covered across the 6 weeks is given
+       in the Tutorial 1 handout. The table below gives you the structure
+       to fill in. Do NOT simply copy the sequence from any existing course
+       page -- your sequencing decisions are part of the assignment. -->
+                <div id="lectures">
+                    <div class="section-title">Lectures</div>
+                    <table class="lecture-table">
+                        <thead>
+                            <tr>
+                                <th>Week</th>
+                                <th>Title</th>
+                                <th>Topics Covered</th>
+                                <th>Materials</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Wk 1</td>
+                                <td>Optimization and Regression</td>
+                                <td>
+                                    <ul class="topic-list">
+                                        <li>Convexity, gradient descent,normal equation</li>
+                                        <li>Linear regression,MLE</li>
+                                        <li>Basis functions, overfitting</li>
+                                        <li>Ridge regularization</li>
+                                    </ul>
+                                </td>
+                                <td>
+                                    <a href="slides/week01.pdf" class="slide-link">Slides</a>
+                                    <a href="notes/week01.pdf" class="notes-link">Notes</a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Wk 2</td>
+                                <td>Classification and Support Vector Machines</td>
+                                <td>
+                                    <ul class="topic-list">
+                                        <li>Logistic regression, sigmoid, cross-entropy</li>
+                                        <li>Softmax, precision/recall/F1</li>
+                                        <li>Hard/soft-margin SVM</li>
+                                        <li>Kernel trick</li>
+                                    </ul>
+                                </td>
+                                <td>
+                                    <a href="slides/week02.pdf" class="slide-link">Slides</a>
+                                    <a href="notes/week02.pdf" class="notes-link">Notes</a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Wk 3</td>
+                                <td>Neural Networks I</td>
+                                <td>
+                                    <ul class="topic-list">
+                                        <li>Perceptron, MLP, backpropagation</li>
+                                        <li>activation functions (ReLU, GELU)</li>
+                                        <li>Vanishing gradients, He/Xavier init</li>
+                                        <li>Adam optimizer, dropout, batch norm</li>
+                                    </ul>
+                                </td>
+                                <td>
+                                    <a href="slides/week03.pdf" class="slide-link">Slides</a>
+                                    <a href="notes/week03.pdf" class="notes-link">Notes</a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Wk 4</td>
+                                <td>Neural Networks II</td>
+                                <td>
+                                    <ul class="topic-list">
+                                        <li>CNN (convolution, pooling, skip connections)</li>
+                                        <li>RNN, LSTM, attention mechanism (scaled dot-product, multi-head)</li>
+                                        <li>Transformer architecture</li>
+                                        <li>BERT vs GPT</li>
+                                    </ul>
+                                </td>
+                                <td>
+                                    <a href="slides/week04.pdf" class="slide-link">Slides</a>
+                                    <a href="notes/week04.pdf" class="notes-link">Notes</a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Wk 5</td>
+                                <td>Classical AI Search</td>
+                                <td>
+                                    <ul class="topic-list">
+                                        <li>State space search</li>
+                                        <li>BFS, DFS, UCS</li>
+                                        <li>Heuristics, admissibility</li>
+                                        <li>A* algorithm, local search</li>
+                                    </ul>
+                                </td>
+                                <td>
+                                    <a href="slides/week05.pdf" class="slide-link">Slides</a>
+                                    <a href="notes/week05.pdf" class="notes-link">Notes</a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Wk 6</td>
+                                <td>Multi-Agent AI</td>
+                                <td>
+                                    <ul class="topic-list">
+                                        <li>Normal form games, Nash equilibrium</li>
+                                        <li>Nash equilibrium, zero-sum games</li>
+                                        <li>Minimax, alpha-beta pruning</li>
+                                        <li>MCTS</li>
+                                    </ul>
+                                </td>
+                                <td>
+                                    <a href="slides/week06.pdf" class="slide-link">Slides</a>
+                                    <a href="notes/week06.pdf" class="notes-link">Notes</a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- EVALUATION -->
+                <div id="evaluation">
+                    <div class="section-title">Evaluation</div>
+                    <table class="eval-table">
+                        <thead>
+                            <tr>
+                                <th>Component</th>
+                                <th>Marks</th>
+                                <th>When</th>
+                                <th>Mode</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <strong>Component 1 Programming Test</strong><br>
+                                    <span style="font-size:12px;color:var(--ink-muted);">Assesses students' ability to
+                                        implement AI and
+                                        machine learning algorithms, analyze results, and apply theoretical concepts
+                                        through practical
+                                        coding exercises.</span>
+                                </td>
+                                <td>50</td>
+                                <td> 10/8/2026</td>
+                                <td><span class="badge badge-blue">In-person, 2 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>[Component 2 Written End-Semester Exam]</strong><br>
+                                    <span style="font-size:12px;color:var(--ink-muted);">Evaluates students'
+                                        understanding of core AI and
+                                        machine learning concepts, algorithms, problem-solving skills, and their ability
+                                        to apply
+                                        theoretical knowledge to different scenarios.</span>
+                                </td>
+                                <td>50</td>
+                                <td>25/8/2026</td>
+                                <td><span class="badge badge-blue">In-person, 2 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Total</strong></td>
+                                <td><strong>100</strong></td>
+                                <td>&mdash;</td>
+                                <td>&mdash;</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="integrity-box" style="margin-top:14px;">
+                        <strong>Academic Integrity.</strong> Students are expected to uphold the highest standards of
+                        academic
+                        integrity throughout this course. All submitted work must be their own unless collaboration is
+                        explicitly
+                        permitted. Plagiarism, unauthorized collaboration, fabrication or falsification of data,
+                        cheating during
+                        assessments, and any other form of academic misconduct are strictly prohibited.
+                    </div>
+                </div>
+
+            </main>
+
+            <!-- SIDEBAR -->
+            <aside class="sidebar" id="logistics">
+
+                <!-- Course Staff -->
+                <div class="sidebar-card">
+                    <div class="sidebar-card-header">Course Staff</div>
+                    <div class="sidebar-card-body">
+                        <div class="person-row">
+                            <span class="person-role">Instructor</span>
+                            <span class="person-name">Dr. Suja Jayachandran</span>
+                            <span class="person-email">
+                                Office hours: Wednesday/10-11am<br>
+                                <a href="mailto:[EMAIL]">suja.jayachandran@vit.edu.in</a><br>
+                                <span style="font-size:11px;color:var(--ink-light);">Use CSC01 in subject line</span>
+                            </span>
+                        </div>
+                        <div class="person-row">
+                            <span class="person-role">Teaching Assistant</span>
+                            <span class="person-name">Prachi Gupta</span>
+                            <span class="person-email"><a href="mailto:[TA EMAIL]">prachi.gupta@vit.edu.in</a></span>
+                        </div>
+                        <div class="person-row">
+                            <span class="person-role">Teaching Assistant</span>
+                            <span class="person-name">Tanisha Sharma</span>
+                            <span class="person-email"><a href="mailto:[TA EMAIL]">tanisha.sharma@vit.edu.in</a></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Logistics -->
+                <div class="sidebar-card">
+                    <div class="sidebar-card-header">Logistics</div>
+                    <div class="sidebar-card-body">
+                        <ul class="logistics-list">
+                            <li>
+                                <span class="lkey">Lectures</span>
+                                <span class="lval">Tuesday 10 am M208</span>
+                            </li>
+                            <li>
+                                <span class="lkey">Venue</span>
+                                <span class="lval">M208</span>
+                            </li>
+                            <li>
+                                <span class="lkey">Quiz</span>
+                                <span class="lval"><a href="[Quiz LINK]">Course page</a> &mdash; all announcements
+                                    here</span>
+                            </li>
+                            
+                            <li>
+                                <span class="lkey">Exam 1</span>
+                                <span class="lval">20/7/2026 10AM M208</span>
+                            </li>
+                            <li>
+                                <span class="lkey">Exam 2</span>
+                                <span class="lval">30/7/2026 10AM M208</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- References -->
+                <div class="sidebar-card">
+                    <div class="sidebar-card-header">Reference Texts</div>
+                    <div class="sidebar-card-body">
+                        <ul class="ref-list">
+                            <li>
+                                <span class="ref-tag">[TAG1]</span>
+                                Russell, S., & Norvig, <em>Artificial Intelligence: A Modern Approach (4th
+                                    Edition).</em>, Pearson,2021.
+                            </li>
+                            <li>
+                                <span class="ref-tag">[TAG2]</span>
+                                Bishop, C. M. , <em>Pattern Recognition and Machine Learning</em>, Springer, 2006.
+                            </li>
+                            <li>
+                                <span class="ref-tag">[TAG3]</span>
+                                Murphy, K. P., <em>Machine Learning: A Probabilistic Perspective</em>, MIT Press 2012.
+                            </li>
+                            <li>
+                                <span class="ref-tag">[TAG4]</span>
+                                Vaswani, A., et al., <em>Attention Is All You Need..</em>, Advances in Neural
+                                Information Processing
+                                Systems (NeurIPS), 30, 5998–6008,2017. <a
+                                    href=https://proceedings.neurips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf
+                                    style="color:var(--iitb-blue); font-size:11px;">[arXiv]</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+            </aside>
+
+        </div><!-- end two-col -->
+    </div><!-- end page-wrap -->
+
+    <footer>
+        &copy; 2027 &nbsp;&middot;&nbsp; Prof Suvarna Udgire &nbsp;&middot;&nbsp; Department of Biomedical Engineering,
+        Vidyalankar Institute of Technology
+    </footer>
+
+</body>
+
+</html>
